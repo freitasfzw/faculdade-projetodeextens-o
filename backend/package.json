@@ -13,7 +13,8 @@
     "start": "node --env-file-if-exists=.env dist/servidor.js",
     "migrar": "tsx --env-file-if-exists=.env src/migrar.ts",
     "test": "vitest run",
-    "verificar-tipos": "tsc --noEmit"
+    "verificar-tipos": "tsc --noEmit",
+    "cobertura": "vitest run --coverage"
   },
   "dependencies": {
     "express": "^5.3.0",
@@ -26,6 +27,7 @@
     "@types/node": "^22.20.7",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "5.9",

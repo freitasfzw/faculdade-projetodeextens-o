@@ -1,0 +1,53 @@
+name: CI
+
+# Roda a cada envio, em qualquer branch. O resultado também aparece no Pull Request.
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-e-testes:
+    name: Build e testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Instalar dependências do backend
+        run: npm ci
+        working-directory: backend
+
+      - name: Instalar dependências do frontend
+        run: npm ci
+        working-directory: frontend
+
+      - name: Verificar tipos do backend
+        run: npm run verificar-tipos
+        working-directory: backend
+
+      - name: Compilar o backend
+        run: npm run build
+        working-directory: backend
+
+      - name: Compilar o frontend
+        run: npm run build
+        working-directory: frontend
+
+      - name: Testes e cobertura
+        run: node scripts/cobertura.mjs
