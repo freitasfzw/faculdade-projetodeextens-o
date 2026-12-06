@@ -199,7 +199,7 @@ npm ci
 npm start              # http://localhost:4200
 ```
 
-Testes: `npm test` em cada pasta. Os do backend usam um PostgreSQL em memória e não precisam de banco instalado. Os endpoints estão descritos em [backend/README.md](backend/README.md).
+Testes: `npm test` em cada pasta. Para rodar todos e ver a cobertura total, use `node scripts/cobertura.mjs` na raiz do projeto. Os do backend usam um PostgreSQL em memória e não precisam de banco instalado. Os endpoints estão descritos em [backend/README.md](backend/README.md).
 
 ## 11. Decisões técnicas
 
