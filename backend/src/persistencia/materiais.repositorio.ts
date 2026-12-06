@@ -42,4 +42,11 @@ export const criarRepositorioDeMateriais = (banco: Banco) => ({
     const { rows } = await banco.query<Material>(`${CONSULTA} WHERE m.id_material = $1`, [id]);
     return rows[0];
   },
+
+  async associarResponsavel(idMaterial: number, idResponsavel: number): Promise<void> {
+    await banco.query('UPDATE materiais SET id_responsavel = $2 WHERE id_material = $1', [
+      idMaterial,
+      idResponsavel,
+    ]);
+  },
 });
