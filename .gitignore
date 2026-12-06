@@ -1,0 +1,14 @@
+# Dependências e arquivos gerados
+node_modules/
+dist/
+coverage/
+.angular/
+
+# Segredos: nunca versionar
+.env
+.env.*
+!.env.example
+
+# Registros e arquivos do sistema
+*.log
+.DS_Store

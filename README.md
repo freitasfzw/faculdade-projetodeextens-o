@@ -85,10 +85,11 @@ Estas funcionalidades poderão ser consideradas em versões futuras:
 | Angular HttpClient | Comunicação com a API |
 | Angular CLI | Desenvolvimento e compilação |
 | Node.js | Ambiente do backend e ferramentas |
+| Express | Rotas da API |
 | Apache2 | Hospedagem da interface |
 | PostgreSQL | Banco de dados |
 
-O framework do backend ainda não foi definido (ver [Decisões pendentes](#11-decisões-pendentes)).
+O backend usa Express com TypeScript (ver [Decisões técnicas](#11-decisões-técnicas)).
 
 ## 6. Modelo de dados inicial
 
@@ -176,13 +177,13 @@ O sistema será apresentado ao militar responsável pelo material carga, usando 
 - Manter o escopo acadêmico definido e não inventar requisitos.
 - Explicar as decisões técnicas antes de introduzir funcionalidades não previstas.
 
-## 11. Decisões pendentes
+## 11. Decisões técnicas
 
-Estas decisões impactam o banco, os endpoints e a segurança, e devem ser fechadas antes da codificação:
-
-1. **Backend:** Express, NestJS ou outro framework Node.js?
-2. **Relacionamento:** cada material terá apenas um responsável atual ou será necessário preservar o histórico de responsáveis?
-3. **Autenticação:** um único perfil administrativo inicial ou diferentes níveis de permissão?
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Backend | Express com TypeScript | O MVP é pequeno; as camadas são separadas em pastas, sem a estrutura adicional do NestJS |
+| Relacionamento | Um responsável atual por material | O histórico avançado de movimentações está fora do escopo inicial |
+| Autenticação | Um único perfil administrativo, com login individual | Atende ao RNF01 sem criar níveis de permissão não previstos |
 
 ## 12. Registro de commits
 
