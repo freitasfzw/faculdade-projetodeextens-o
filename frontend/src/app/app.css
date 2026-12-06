@@ -1,0 +1,20 @@
+:host { display: grid; grid-template-columns: 16rem minmax(0, 1fr); min-height: 100vh; }
+header { padding: 1.5rem 1rem; background: var(--marinho); color: #fff; }
+.marca { margin: 0 0 1.5rem; padding: 0 0.75rem; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+nav { display: grid; gap: 0.25rem; }
+nav a { padding: 0.65rem 0.75rem; border-radius: 6px; color: #fff; text-decoration: none; }
+nav a:hover { background: var(--marinho-claro); }
+nav a.ativo { background: #fff; color: var(--marinho); font-weight: 600; }
+header a:focus-visible { outline-color: #ffd27a; }
+main { width: 100%; max-width: 76rem; padding: 2rem; }
+main:focus { outline: none; }
+.pular { position: absolute; top: -5rem; left: 1rem; z-index: 1; padding: 0.75rem 1rem; background: #fff; }
+.pular:focus { top: 1rem; }
+
+@media (max-width: 48rem) {
+  :host { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  header { padding: 1rem; }
+  .marca { margin-bottom: 0.75rem; }
+  nav { grid-template-columns: 1fr 1fr; }
+  main { padding: 1.25rem 1rem; }
+}

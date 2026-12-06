@@ -1,1 +1,68 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --marinho: #12294b;
+  --marinho-claro: #1f4277;
+  --fundo: #f3f6fa;
+  --superficie: #ffffff;
+  --texto: #1a2433;
+  --texto-suave: #4d5b70;
+  --borda: #76849a;
+  --divisoria: #d5dce6;
+  --erro: #a61b1b;
+  --sucesso: #17603a;
+  --foco: #b45309;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.5 system-ui, 'Segoe UI', Roboto, 'Liberation Sans', sans-serif;
+}
+
+h1 { margin: 0 0 1.5rem; color: var(--marinho); font-size: 1.6rem; line-height: 1.25; }
+a { color: var(--marinho-claro); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+.painel {
+  padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--divisoria);
+  border-radius: 8px;
+}
+
+.formulario { display: grid; gap: 1.25rem; max-width: 40rem; }
+.formulario label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+.formulario input, .formulario select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+}
+.formulario input[aria-invalid='true'] { border: 2px solid var(--erro); }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--marinho);
+  border-radius: 6px;
+  color: var(--marinho);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao.principal { background: var(--marinho); color: #fff; }
+.botao.principal:hover { background: var(--marinho-claro); }
+
+.mensagem-erro { margin: 0.3rem 0 0; color: var(--erro); }
+.mensagem-sucesso { margin: 0; color: var(--sucesso); font-weight: 600; }
