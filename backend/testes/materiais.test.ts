@@ -34,3 +34,23 @@ describe('RF-01: cadastro de materiais', () => {
     expect(r.body.descricao).toBe(descricao);
   });
 });
+
+describe('RF-02: consulta de materiais', () => {
+  it('lista em ordem alfabética', async () => {
+    await t.api.post('/api/materiais').send({ ...cadeira, descricao: 'Armário' });
+    const r = await t.api.get('/api/materiais');
+    expect(r.status).toBe(200);
+    expect(r.body.map((m: { descricao: string }) => m.descricao).slice(0, 2)).toEqual(['Armário', 'Cadeira']);
+  });
+
+  it('consulta um material pelo identificador', async () => {
+    expect((await t.api.get('/api/materiais/1')).body).toMatchObject(cadeira);
+  });
+
+  it('diferencia material inexistente de identificador inválido', async () => {
+    expect((await t.api.get('/api/materiais/9999')).status).toBe(404);
+    for (const id of ['abc', '0', '-1', '9999999999']) {
+      expect((await t.api.get(`/api/materiais/${id}`)).status).toBe(400);
+    }
+  });
+});
