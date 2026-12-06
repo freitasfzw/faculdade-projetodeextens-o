@@ -5,7 +5,7 @@ Projeto de extensão acadêmica: aplicação web interna para digitalizar e faci
 - **Público-alvo:** militares responsáveis pela gestão e conferência dos materiais
 - **Arquitetura:** monolítica em camadas
 - **Banco de dados:** PostgreSQL
-- **Situação:** em desenvolvimento; banco e API prontos, telas e autenticação pendentes
+- **Situação:** em desenvolvimento; banco, API e telas de cadastro e consulta prontos; autenticação pendente
 
 ## 1. Problema identificado
 
@@ -124,6 +124,7 @@ Telas planejadas:
 1. Menu principal.
 2. Cadastro de material.
 3. Consulta/listagem de materiais.
+4. Cadastro de responsável, incluída para atender ao RF-03.
 
 Identidade visual em azul-marinho e branco, com interface administrativa, simples e responsiva.
 
@@ -169,7 +170,8 @@ O sistema será apresentado ao militar responsável pelo material carga, usando 
 - [x] **Estrutura inicial:** repositório, projeto Angular, backend Node.js e configuração do ambiente.
 - [x] **Banco de dados:** PostgreSQL, tabelas, chaves primárias, restrições e relacionamentos.
 - [x] **API:** endpoints de materiais e responsáveis, validações e tratamento de erros.
-- [ ] **Frontend:** três telas do protótipo integradas com a API.
+- [x] **Frontend:** telas do protótipo e cadastro de responsável integrados com a API.
+- [ ] **Associação na interface (RF-04):** disponível na API, ainda sem tela.
 - [ ] **Autenticação e segurança:** login, permissões, sessões, Argon2id e controles OWASP.
 - [ ] **Testes e implantação:** validação dos RFs e RNFs, teste com o representante e implantação no Proxmox.
 
