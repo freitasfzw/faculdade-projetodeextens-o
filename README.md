@@ -5,7 +5,7 @@ Projeto de extensão acadêmica: aplicação web interna para digitalizar e faci
 - **Público-alvo:** militares responsáveis pela gestão e conferência dos materiais
 - **Arquitetura:** monolítica em camadas
 - **Banco de dados:** PostgreSQL
-- **Situação:** planejamento; nenhum código implementado ainda
+- **Situação:** em desenvolvimento; banco e API prontos, telas e autenticação pendentes
 
 ## 1. Problema identificado
 
@@ -113,7 +113,9 @@ O backend usa Express com TypeScript (ver [Decisões técnicas](#11-decisões-t�
 | `identificacao_funcional` | VARCHAR | Obrigatório e único |
 | `situacao` | VARCHAR | Ativo/inativo |
 
-**Relacionamento (RF-04):** 1:N, em que um responsável pode ter vários materiais. Será implementado com uma referência ao responsável no registro do material.
+O campo `id_responsavel` em `materiais` é opcional e referencia `responsaveis`.
+
+**Relacionamento (RF-04):** 1:N, em que um responsável pode ter vários materiais. Implementado com uma referência ao responsável no registro do material.
 
 ## 7. Telas e design
 
@@ -164,9 +166,9 @@ O sistema será apresentado ao militar responsável pelo material carga, usando 
 
 ## 10. Plano de desenvolvimento
 
-- [ ] **Estrutura inicial:** repositório, projeto Angular, backend Node.js e configuração do ambiente.
-- [ ] **Banco de dados:** PostgreSQL, tabelas, chaves primárias, restrições e relacionamentos.
-- [ ] **API:** endpoints de materiais e responsáveis, validações e tratamento de erros.
+- [x] **Estrutura inicial:** repositório, projeto Angular, backend Node.js e configuração do ambiente.
+- [x] **Banco de dados:** PostgreSQL, tabelas, chaves primárias, restrições e relacionamentos.
+- [x] **API:** endpoints de materiais e responsáveis, validações e tratamento de erros.
 - [ ] **Frontend:** três telas do protótipo integradas com a API.
 - [ ] **Autenticação e segurança:** login, permissões, sessões, Argon2id e controles OWASP.
 - [ ] **Testes e implantação:** validação dos RFs e RNFs, teste com o representante e implantação no Proxmox.
@@ -176,6 +178,26 @@ O sistema será apresentado ao militar responsável pelo material carga, usando 
 - Desenvolver o MVP gradualmente, começando pela estrutura do projeto, banco de dados e API.
 - Manter o escopo acadêmico definido e não inventar requisitos.
 - Explicar as decisões técnicas antes de introduzir funcionalidades não previstas.
+
+### Como executar
+
+Requisitos: Node.js 22.12 ou superior da série 22 e um banco PostgreSQL vazio.
+
+```bash
+# API
+cd backend
+npm ci
+cp .env.example .env   # ajuste DATABASE_URL
+npm run migrar
+npm run dev
+
+# Interface, em outro terminal, a partir da raiz do projeto
+cd frontend
+npm ci
+npm start              # http://localhost:4200
+```
+
+Testes: `npm test` em cada pasta. Os do backend usam um PostgreSQL em memória e não precisam de banco instalado. Os endpoints estão descritos em [backend/README.md](backend/README.md).
 
 ## 11. Decisões técnicas
 
@@ -187,13 +209,21 @@ O sistema será apresentado ao militar responsável pelo material carga, usando 
 
 ## 12. Registro de commits
 
-As mensagens seguem o padrão `tipo: descrição do que foi feito`, com os tipos `feat`, `fix`, `test` e `docs`. Exemplo: `feat: formulário de cadastro de materiais`.
+As mensagens seguem o padrão `tipo: descrição do que foi feito`, com os tipos `feat`, `fix`, `test`, `docs`, `refactor` e `chore`. Exemplo: `feat: formulário de cadastro de materiais`.
 
-A tabela será preenchida com os commits reais do projeto:
+Commits reais do projeto, em ordem:
 
 | Código do commit (SHA) | Mensagem do commit (o que foi feito?) | Data do commit |
 |---|---|---|
-| | | |
+| e9f6d30 | docs: contexto e planejamento inicial do projeto | 06/12/2026 |
+| 7c54cd2 | chore: estrutura inicial do backend e decisões técnicas | 06/12/2026 |
+| a0a5a96 | feat: banco de dados com migrações, restrições e testes | 06/12/2026 |
+| 070ab39 | feat: base da API com validação e tratamento de erros | 06/12/2026 |
+| df90ca8 | feat: cadastro de responsáveis (RF-03) | 06/12/2026 |
+| 0c7963f | feat: cadastro de materiais (RF-01) | 06/12/2026 |
+| a72aa9d | feat: consulta de materiais (RF-02) | 06/12/2026 |
+| 20795e9 | feat: associação de responsável ao material (RF-04) | 06/12/2026 |
+| 39794d8 | feat: base do frontend em Angular | 06/12/2026 |
 
 ## 13. ODS relacionado
 
