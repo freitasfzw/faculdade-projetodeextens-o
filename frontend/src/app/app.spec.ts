@@ -101,3 +101,41 @@ it('permite tentar de novo quando a consulta falha', async () => {
   await t.estabilizar();
   expect(t.pagina.textContent).toContain('Nenhum material cadastrado.');
 });
+
+it('mostra os três atalhos no menu principal', async () => {
+  const { pagina } = await abrir('/');
+  const destinos = [...pagina.querySelectorAll('li a')].map((a) => a.getAttribute('href'));
+  expect(destinos).toEqual(['/materiais/novo', '/materiais', '/responsaveis/novo']);
+});
+
+it('leva o foco ao conteúdo pelo link de atalho', async () => {
+  const fixture = TestBed.createComponent(App);
+  document.body.append(fixture.nativeElement);
+  await fixture.whenStable();
+  fixture.nativeElement.querySelector('.pular').click();
+  expect(document.activeElement?.id).toBe('conteudo');
+});
+
+it('cadastra um responsável como ativo por padrão', async () => {
+  const t = await abrir('/responsaveis/novo');
+  t.preencher('nome', 'Fulano');
+  t.preencher('identificacao_funcional', 'F-1');
+  await t.salvar();
+  const requisicao = http.expectOne('/api/responsaveis');
+  expect(requisicao.request.body.situacao).toBe('ativo');
+  requisicao.flush({ nome: 'Fulano' });
+  await t.estabilizar();
+  expect(t.pagina.querySelector('[role=status]')?.textContent).toContain('"Fulano" cadastrado');
+});
+
+it('avisa quando o servidor não responde ao cadastro de material', async () => {
+  const t = await abrir('/materiais/novo');
+  for (const [id, valor] of [['descricao', 'Mesa'], ['quantidade', '1'], ['localizacao', 'Sala'], ['estado_conservacao', 'Bom']]) {
+    t.preencher(id, valor);
+  }
+  await t.salvar();
+  http.expectOne('/api/materiais').error(new ProgressEvent('error'));
+  await t.estabilizar();
+  expect(t.pagina.querySelector('[role=alert]')?.textContent).toContain('Não foi possível acessar o servidor');
+  expect(t.pagina.querySelector<HTMLInputElement>('#descricao')?.value).toBe('Mesa');
+});
