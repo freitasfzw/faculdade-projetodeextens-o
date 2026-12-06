@@ -1,4 +1,13 @@
-<main>
-  <h1>Sistema de Gestão de Material Carga</h1>
+<a class="pular" href="#conteudo" (click)="irAoConteudo($event, conteudo)">Ir para o conteúdo</a>
+<header>
+  <p class="marca">Gestão de Material Carga</p>
+  <nav aria-label="Principal">
+    @for (item of itens; track item.rota) {
+      <a [routerLink]="item.rota" routerLinkActive="ativo" ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }">{{ item.nome }}</a>
+    }
+  </nav>
+</header>
+<main id="conteudo" tabindex="-1" #conteudo>
   <router-outlet />
 </main>
